@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sneaker Store - Products</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <span class="logo">Sneaker Store</span>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <span class="spacer"></span>
+  <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+<div class="container">
+  <h1 style="margin-bottom: 20px;">Our Sneakers</h1>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+  const shoes = [
+    { id: 1, name: "Campus Men's Sneakers", price: 50, color: "#dbe4ff" },
+    { id: 2, name: "Campus Men's OG-03 Sneakers", price: 75, color: "#ffe4d6" },
+    { id: 3, name: "White Casual Sneaker", price: 70, color: "#e6f4ea" },
+    { id: 4, name: "MACTREE Mid Top Ankle Boots", price: 90, color: "#fff3d6" },
+    { id: 5, name: "ASIAN Men's Sports Shoes", price: 68, color: "#fde2e2" },
+    { id: 6, name: "Running Pro X", price: 85, color: "#e3d6ff" },
+  ];
+
+  const shoeIcon = `<svg width="60" height="40" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 30 C4 24 10 20 16 19 L30 14 C36 12 40 8 44 8 C48 8 50 11 52 14 L58 22 C60 25 60 28 58 30 L58 32 C58 34 56 36 54 36 L8 36 C6 36 4 34 4 32 Z" fill="#333"/>
+    <path d="M30 14 L44 8" stroke="#333" stroke-width="2"/>
+  </svg>`;
+
+  const grid = document.getElementById("products-grid");
+
+  shoes.forEach((shoe) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="thumb" style="background:${shoe.color}">${shoeIcon}</div>
+      <h3>${shoe.name}</h3>
+      <p>$${shoe.price}</p>
+      <button>Add to Cart</button>
+    `;
+    card.querySelector("button").addEventListener("click", () => {
+      addToCart(shoe);
+      card.querySelector("button").textContent = "Added!";
+      setTimeout(() => {
+        card.querySelector("button").textContent = "Add to Cart";
+      }, 800);
+    });
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>

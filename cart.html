@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sneaker Store - Cart</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <span class="logo">Sneaker Store</span>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <span class="spacer"></span>
+  <a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+<div class="container">
+  <h1 style="margin-bottom: 20px;">Your Cart</h1>
+  <div id="cart-items"></div>
+
+  <div class="cart-summary">
+    <div class="total-line">
+      <span>Total</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+    <a href="payment.html" class="btn" id="checkout-btn" style="width: 100%; text-align: center;">
+      Proceed to Payment
+    </a>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+  const shoeIconSmall = `<svg width="34" height="22" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 30 C4 24 10 20 16 19 L30 14 C36 12 40 8 44 8 C48 8 50 11 52 14 L58 22 C60 25 60 28 58 30 L58 32 C58 34 56 36 54 36 L8 36 C6 36 4 34 4 32 Z" fill="#333"/>
+    <path d="M30 14 L44 8" stroke="#333" stroke-width="2"/>
+  </svg>`;
+
+  function renderCart() {
+    const cart = getCart();
+    const container = document.getElementById("cart-items");
+    const checkoutBtn = document.getElementById("checkout-btn");
+
+    if (cart.length === 0) {
+      container.innerHTML = '<p class="empty-msg">Your cart is empty. <a href="products.html">Go shopping</a></p>';
+      checkoutBtn.style.pointerEvents = "none";
+      checkoutBtn.style.opacity = "0.5";
+    } else {
+      container.innerHTML = "";
+      checkoutBtn.style.pointerEvents = "auto";
+      checkoutBtn.style.opacity = "1";
+
+      cart.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "cart-page-item";
+        row.innerHTML = `
+          <div class="thumb-sm" style="background:${item.color}">${shoeIconSmall}</div>
+          <div class="info">
+            <p>${item.name}</p>
+            <span>$${item.price} each</span>
+          </div>
+          <div class="qty-btns">
+            <button class="minus">-</button>
+            <span>${item.qty}</span>
+            <button class="plus">+</button>
+          </div>
+          <button class="remove-link">Remove</button>
+        `;
+        row.querySelector(".minus").addEventListener("click", () => {
+          removeOneFromCart(item.id);
+          renderCart();
+        });
+        row.querySelector(".plus").addEventListener("click", () => {
+          addToCart(item);
+          renderCart();
+        });
+        row.querySelector(".remove-link").addEventListener("click", () => {
+          removeAllFromCart(item.id);
+          renderCart();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById("cart-total").textContent = "$" + getCartTotal().toFixed(2);
+  }
+
+  renderCart();
+</script>
+</body>
+</html>
